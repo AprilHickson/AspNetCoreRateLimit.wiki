@@ -100,7 +100,7 @@ If `EnableEndpointRateLimiting` is set to `true`, then the limits will apply for
 
 If `EnableRegexRuleMatching` is set to `false`, then the endpoint matching strings should use wildcard matches. `*` for multiple and `?` for single. For example `*:/api/category/item/*`.
 
-If `EnableRegexRuleMatching` is set to `true`, then the endpoint matching strings should use regex. **Wildcards will no longer work**. For example `[a-zA-Z]+:/api/category/item/[0-9]-?.+`.
+If `EnableRegexRuleMatching` is set to `true`, then the endpoint matching strings should use regex. **Wildcards will no longer work**. For example `((get)|(post)|(put)):/api/category/item/[0-9]+`.
 
 If `StackBlockedRequests` is set to `false`, rejected calls are not added to the throttle counter. If a client makes 3 requests per second and you've set a limit of one call per second, other limits like per minute or per day counters will only record the first call, the one that wasn't blocked. If you want rejected requests to count towards the other limits, you'll have to set `StackBlockedRequests` to `true`.
 
@@ -226,7 +226,7 @@ Regex:
 
 ```json
 {
-  "Endpoint": "[a-zA-Z]+:/api/values",
+  "Endpoint": ":/api/values",
   "Period": "15m",
   "Limit": 5
 }
@@ -238,6 +238,17 @@ Rate limit GET call to `/api/values` to 5 calls per hour:
 {
   "Endpoint": "get:/api/values",
   "Period": "1h",
+  "Limit": 5
+}
+```
+
+Rate limit POST or PUT calls to `/api/values` to 5 calls per hour:
+Regex:
+
+```json
+{
+  "Endpoint": "((post)|(put)):/api/values",
+  "Period": "15m",
   "Limit": 5
 }
 ```
